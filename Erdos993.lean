@@ -17,3 +17,5 @@ import Erdos993.IndPoly
 import Erdos993.Prefix
 import Erdos993.Statement
 import Erdos993.Ceiling
+import Erdos993.Tail
+import Erdos993.ValleyFree
