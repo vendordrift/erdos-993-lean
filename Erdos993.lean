@@ -19,3 +19,5 @@ import Erdos993.Statement
 import Erdos993.Ceiling
 import Erdos993.Tail
 import Erdos993.ValleyFree
+import Erdos993.HardCore
+import Erdos993.Join
