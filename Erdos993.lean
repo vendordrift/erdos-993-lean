@@ -16,3 +16,4 @@ import Erdos993.DSUnimodal
 import Erdos993.IndPoly
 import Erdos993.Prefix
 import Erdos993.Statement
+import Erdos993.Ceiling
