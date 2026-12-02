@@ -23,3 +23,13 @@ import Erdos993.HardCore
 import Erdos993.Join
 import Erdos993.RootedPair
 import Erdos993.PropertyP
+import Erdos993.BuildC
+import Erdos993.CatStructure
+import Erdos993.TreeDecomp
+import Erdos993.OccArith
+import Erdos993.OccComponents
+import Erdos993.OccMatching
+import Erdos993.OccPartition
+import Erdos993.OccSurplus
+import Erdos993.OccPaths
+import Erdos993.OccMain

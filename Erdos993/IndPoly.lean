@@ -213,4 +213,22 @@ theorem indepCount_noInternalZeros (s : Finset V) : NoInternalZeros (indepCount 
     exact ⟨u, hut.trans hts, fun a ha b hb => hti a (hut ha) b (hut hb), huc⟩
   exact hne hk
 
+theorem indepPoly_singleton (v : V) : indepPoly G {v} = 1 + X := by
+  have h : ({v} : Finset V).powerset.filter (IsIndepFinset G) = {∅, {v}} := by
+    ext t
+    simp only [Finset.mem_filter, Finset.mem_powerset, Finset.subset_singleton_iff,
+      Finset.mem_insert, Finset.mem_singleton]
+    constructor
+    · exact fun h => h.1
+    · intro h
+      refine ⟨h, ?_⟩
+      intro a ha b hb
+      rcases h with rfl | rfl
+      · exact absurd ha (Finset.notMem_empty a)
+      · rw [Finset.mem_singleton] at ha hb
+        subst ha
+        subst hb
+        exact G.irrefl
+  rw [indepPoly, h, Finset.sum_pair (Finset.singleton_ne_empty v).symm, Finset.card_empty,
+    Finset.card_singleton, pow_zero, pow_one]
 end Erdos993
