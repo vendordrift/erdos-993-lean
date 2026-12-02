@@ -21,3 +21,5 @@ import Erdos993.Tail
 import Erdos993.ValleyFree
 import Erdos993.HardCore
 import Erdos993.Join
+import Erdos993.RootedPair
+import Erdos993.PropertyP
