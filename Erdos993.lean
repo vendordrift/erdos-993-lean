@@ -9,3 +9,10 @@ import Erdos993.StarGraph
 import Erdos993.PathGraph
 import Erdos993.DelContractGen
 import Erdos993.DoubleStar
+import Erdos993.DoubleStarLC
+import Erdos993.Hoggar
+import Erdos993.HoggarConv
+import Erdos993.DSUnimodal
+import Erdos993.IndPoly
+import Erdos993.Prefix
+import Erdos993.Statement
