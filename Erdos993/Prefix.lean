@@ -3,6 +3,7 @@ import Mathlib.Combinatorics.SimpleGraph.Acyclic
 import Mathlib.Tactic.Common
 import Mathlib.Tactic.LinearCombination
 import Erdos993.IndPoly
+import Erdos993.GraphPoly
 
 /-!
 # The rising prefix of every forest (Fang–Lu–Nevo–Yao–Zheng)
@@ -250,5 +251,40 @@ theorem indepCount_le_succ_of_prefix (hG : G.IsAcyclic) (s : Finset V) {k : ℕ}
   have h3 : (indepCount G s k : ℤ) ≤ indepCount G s (k + 1) :=
     le_of_mul_le_mul_left h2 (by positivity)
   exact_mod_cast h3
+
+/-- Our Finset-level independence predicate agrees with Mathlib's `IsIndepSet`. -/
+theorem isIndepFinset_iff_isIndepSet (G : SimpleGraph V) [DecidableRel G.Adj] (t : Finset V) :
+    IsIndepFinset G t ↔ G.IsIndepSet t := by
+  rw [SimpleGraph.isIndepSet_iff]
+  constructor
+  · intro h v hv w hw _
+    exact h v (Finset.mem_coe.mp hv) w (Finset.mem_coe.mp hw)
+  · intro h v hv w hw
+    by_cases hvw : v = w
+    · subst hvw
+      exact G.irrefl
+    · exact h (Finset.mem_coe.mpr hv) (Finset.mem_coe.mpr hw) hvw
+
+/-- For the whole vertex set, `indepCount` is our graph-level `indCount`. -/
+theorem indepCount_univ (G : SimpleGraph V) [Fintype V] [DecidableRel G.Adj] (k : ℕ) :
+    indepCount G (Finset.univ : Finset V) k = indCount G k := by
+  unfold indepCount indCount
+  congr 1
+  ext t
+  simp only [Finset.mem_filter, Finset.mem_powerset, Finset.subset_univ, true_and,
+    Finset.mem_univ]
+  constructor
+  · rintro ⟨hti, htk⟩
+    exact ⟨htk, (isIndepFinset_iff_isIndepSet G t).mp hti⟩
+  · rintro ⟨htk, hti⟩
+    exact ⟨(isIndepFinset_iff_isIndepSet G t).mpr hti, htk⟩
+
+/-- The rising prefix, whole-graph form: the independence-set counts of every forest on `n`
+vertices satisfy `i_k ≤ i_{k+1}` whenever `4k + 1 ≤ n`. -/
+theorem indCount_le_succ_of_prefix (G : SimpleGraph V) [Fintype V] [DecidableRel G.Adj]
+    (hG : G.IsAcyclic) {k : ℕ} (hk : 4 * k + 1 ≤ Fintype.card V) :
+    indCount G k ≤ indCount G (k + 1) := by
+  rw [← indepCount_univ G k, ← indepCount_univ G (k + 1)]
+  exact indepCount_le_succ_of_prefix hG Finset.univ (by rwa [Finset.card_univ])
 
 end Erdos993
