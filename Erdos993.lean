@@ -33,3 +33,4 @@ import Erdos993.OccPartition
 import Erdos993.OccSurplus
 import Erdos993.OccPaths
 import Erdos993.OccMain
+import Erdos993.CeilingAssembly
