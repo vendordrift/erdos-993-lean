@@ -34,3 +34,8 @@ import Erdos993.OccSurplus
 import Erdos993.OccPaths
 import Erdos993.OccMain
 import Erdos993.CeilingAssembly
+import Erdos993.SmallAlphaBT
+import Erdos993.ZhangKonig
+import Erdos993.ZhangDecomp
+import Erdos993.ZhangCoeffBounds
+import Erdos993.ZhangRows
