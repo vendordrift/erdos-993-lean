@@ -43,3 +43,6 @@ import Erdos993.FiberMatching
 import Erdos993.FiberCharges
 import Erdos993.FiberCounts
 import Erdos993.FiberInventoryRows
+import Erdos993.AnalyticDefs
+import Erdos993.AnalyticDefs2
+import Erdos993.AnalyticWindow
