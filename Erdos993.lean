@@ -39,3 +39,7 @@ import Erdos993.ZhangKonig
 import Erdos993.ZhangDecomp
 import Erdos993.ZhangCoeffBounds
 import Erdos993.ZhangRows
+import Erdos993.FiberMatching
+import Erdos993.FiberCharges
+import Erdos993.FiberCounts
+import Erdos993.FiberInventoryRows
